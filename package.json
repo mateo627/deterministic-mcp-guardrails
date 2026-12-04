@@ -1,0 +1,27 @@
+{
+  "name": "deterministic-mcp-guardrails",
+  "version": "1.0.0",
+  "description": "Clean-room zero-dependency deterministic compliance and engineering MCP control plane",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "bin": {
+    "deterministic-mcp-guardrails": "./src/mcp/server.mjs"
+  },
+  "scripts": {
+    "start": "node src/mcp/server.mjs",
+    "test": "node --test tests/guardrails.test.mjs",
+    "mutation-test": "node tests/mutation-matrix.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "guardrails",
+    "compliance",
+    "deterministic",
+    "hmac",
+    "audit-ledger",
+    "zero-dependencies"
+  ]
+}
