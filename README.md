@@ -4,6 +4,16 @@ Clean-room, zero-external-dependency Node.js ESM reference implementation of a d
 
 Every policy gate, static scanner, cryptographic approval check, and receipt-chain verifier executes deterministically using only Node.js built-in modules (`node:crypto`, `node:fs`, `node:path`, `Intl.DateTimeFormat`). Ambiguous, malformed, expired, replayed, or unverified inputs always **fail closed**.
 
+## Run locally
+
+From the repository root with Node.js 20 or newer, run the offline tests. No package installation is required.
+
+```sh
+npm test
+```
+
+The eight tests include a local MCP client and server exchanging messages over standard input and output. The test uses a disposable secret.
+
 ## Architecture
 
 ```text
@@ -44,14 +54,9 @@ Every policy gate, static scanner, cryptographic approval check, and receipt-cha
   6. `compile_verdict`
   7. `verify_receipt_chain`
 
-## Quickstart
-
-Requires Node.js >= 20 (zero runtime npm dependencies; no `npm install` needed).
+## Additional commands
 
 ```bash
-# Run unit and live stdio MCP integration tests
-npm test
-
 # Run the standalone mutation proof matrix (0 false positives, 100% mutant kill rate)
 npm run mutation-test
 
